@@ -6,9 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Su Nómina Ya - Sistema de Gestión de Nómina</title>
     <link rel="stylesheet" href="estilos.css">
-    <style>
-        .hidden { display: none !important; }
-    </style>
 </head>
 <body>
 
@@ -51,10 +48,10 @@
             <aside class="sidebar">
                 <nav aria-label="Menú principal">
                     <ul>
-                        <li><a href="#" class="nav-link" onclick="cambiarPantalla('vista-dashboard')">📊 Panel Principal</a></li>
-                        <li><a href="#" class="nav-link" onclick="cambiarPantalla('vista-empleados')">👥 Gestión Empleados</a></li>
-                        <li><a href="#" class="nav-link" onclick="cambiarPantalla('vista-nomina')">💰 Liquidación Nómina</a></li>
-                        <li><a href="#" class="nav-link" onclick="cambiarPantalla('vista-reportes')">📄 Reportes</a></li>
+                        <li><a href="#" class="nav-link" data-vista="vista-dashboard" onclick="event.preventDefault(); cambiarPantalla('vista-dashboard')">📊 Panel Principal</a></li>
+                        <li><a href="#" class="nav-link" data-vista="vista-empleados" onclick="event.preventDefault(); cambiarPantalla('vista-empleados')">👥 Gestión Empleados</a></li>
+                        <li><a href="#" class="nav-link" data-vista="vista-nomina" onclick="event.preventDefault(); cambiarPantalla('vista-nomina')">💰 Liquidación Nómina</a></li>
+                        <li><a href="#" class="nav-link" data-vista="vista-reportes" onclick="event.preventDefault(); cambiarPantalla('vista-reportes')">📄 Reportes</a></li>
                     </ul>
                 </nav>
             </aside>
@@ -202,45 +199,6 @@
         </div>
     </div>
 
-    <!-- SCRIPT INCRUSTADO DE SEGURIDAD Y REFERENCIA EXT -->
-    <script>
-        function cambiarPantalla(idDestino) {
-            const login = document.getElementById('vista-login');
-            const layout = document.getElementById('app-layout');
-            const modulos = document.querySelectorAll('.modulo-vista');
-            const sidebar = document.querySelector('.sidebar');
-
-            // Cerrar sidebar al hacer clic en un ítem si está en vista móvil
-            if (sidebar && sidebar.classList.contains('active')) {
-                sidebar.classList.remove('active');
-            }
-
-            if (idDestino === 'vista-login') {
-                login.classList.remove('hidden');
-                layout.classList.add('hidden');
-                return;
-            }
-
-            // Ocultar login y mostrar layout principal
-            login.classList.add('hidden');
-            layout.classList.remove('hidden');
-
-            // Ocultar todos los módulos y activar solo el solicitado
-            modulos.forEach(mod => mod.classList.add('hidden'));
-            
-            const destino = document.getElementById(idDestino);
-            if (destino) {
-                destino.classList.remove('hidden');
-            }
-        }
-
-        function toggleMenu() {
-            const sidebar = document.querySelector('.sidebar');
-            if (sidebar) {
-                sidebar.classList.toggle('active');
-            }
-        }
-    </script>
     <script src="app.js"></script>
 </body>
 </html>

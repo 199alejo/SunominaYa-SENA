@@ -33,6 +33,12 @@ function cambiarPantalla(idDestino) {
     if (destino) {
         destino.classList.remove('hidden');
     }
+
+    // 5. Resaltar el enlace activo en el menú lateral
+    const enlaces = document.querySelectorAll('.nav-link');
+    enlaces.forEach(enlace => {
+        enlace.classList.toggle('active', enlace.dataset.vista === idDestino);
+    });
 }
 
 // TOGGLE NAVEGACIÓN MÓVIL
